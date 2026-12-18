@@ -6,9 +6,17 @@ module.exports = {
     extend: {
       fontFamily: {
         display: ['"Cormorant Garamond"', '"Noto Serif SC"', 'Georgia', 'serif'],
-        sans: ['"Noto Serif SC"', 'system-ui', 'sans-serif'],
+        sans: ['Jost', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
       },
       colors: {
+        // TULAE key visual (2026-12-18): cream, ruby, sapphire, emerald, gold
+        cream: '#F4EFE7',
+        sand: '#E9E0D3',
+        ink: '#2B2421',
+        ruby: '#6B1424',
+        navy: '#17244A',
+        emerald: '#1E5A3F',
+        gold: '#B08D57',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
