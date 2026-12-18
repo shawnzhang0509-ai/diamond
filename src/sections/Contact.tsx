@@ -37,28 +37,29 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
+    <section id="contact" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-20">
       <div className="mb-12 text-center">
-        <p className="mb-3 text-xs tracking-[0.4em] text-amber-200/70">CONTACT</p>
-        <h2 className="font-display text-3xl text-white sm:text-4xl">{pick('联系我们', 'Contact Us')}</h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/50">{CONTACT.note[lang]}</p>
+        <p className="text-[11px] tracking-[0.45em] text-ink/60">ENQUIRE</p>
+        <h2 className="mt-3 font-display text-3xl tracking-[0.2em] text-ink sm:text-4xl">{pick('询价 · 定制', 'GET IN TOUCH')}</h2>
+        <span className="mx-auto mt-5 block h-px w-10 bg-gold/70" />
+        <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-ink/60">{CONTACT.note[lang]}</p>
       </div>
       <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">
         {CARDS.map((c) => (
           <div
             key={c.label}
-            className="flex flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center transition hover:border-amber-200/40"
+            className="flex flex-col items-center border border-ink/10 bg-white/40 p-8 text-center transition hover:border-gold/60"
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-amber-200/30 text-amber-200">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 text-gold">
               {c.icon}
             </div>
-            <p className="text-xs text-white/50">{c.label}</p>
-            <p className="mt-2 break-all text-sm text-white">{c.value}</p>
+            <p className="text-[11px] tracking-[0.2em] text-ink/50">{c.label}</p>
+            <p className="mt-2 break-all text-sm text-ink">{c.value}</p>
           </div>
         ))}
       </div>
-      <p className="mt-10 text-center text-xs text-white/30">
-        {pick('朋友圈 / 社群每日更新现货视频，欢迎同行交流合作。', 'New in-stock videos shared daily — trade inquiries and partnerships welcome.')}
+      <p className="mt-10 text-center font-display text-lg italic text-ink/50">
+        {pick('每一颗宝石，都是更明亮的故事。', 'Every stone, a brighter story.')}
       </p>
     </section>
   );
