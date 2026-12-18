@@ -54,7 +54,7 @@ function Page() {
       <Navbar />
       <Hero />
       <Pillars />
-      <Colours onPick={setStone} />
+      <Colours stone={stone} onPick={setStone} />
       <Collection stone={stone} setStone={setStone} />
       <Story />
       <Contact />

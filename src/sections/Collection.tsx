@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Rule } from '@/components/Emblem';
+import Gem from '@/components/Gem';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { JEWELRY } from '@/data/jewelry';
 import { KINDS, METALS, STONES, type Jewel, type Kind, type Stone } from '@/data/jewel';
@@ -27,7 +28,7 @@ export default function Collection({ stone, setStone }: { stone: Stone | 'all'; 
   const items = [...JEWELRY].sort((a, b) => ORDER.indexOf(a.stone) - ORDER.indexOf(b.stone)).filter((j) => (stone === 'all' || j.stone === stone) && (kind === 'all' || j.kind === kind));
 
   const chip = (on: boolean) =>
-    `whitespace-nowrap px-4 py-2 text-[11px] tracking-[0.2em] transition ${on ? 'bg-ink text-cream' : 'text-ink/60 hover:text-ink'}`;
+    `whitespace-nowrap border px-4 py-2 text-[11px] tracking-[0.2em] transition ${on ? 'border-ink bg-ink text-cream' : 'border-ink/15 text-ink/70 hover:border-gold hover:text-ink'}`;
 
   return (
     <section id="collection" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-20">
@@ -37,16 +38,16 @@ export default function Collection({ stone, setStone }: { stone: Stone | 'all'; 
         <Rule className="mx-auto mt-5" />
       </div>
 
-      <div className="-mx-5 mb-2 flex justify-start gap-1 overflow-x-auto px-5 [scrollbar-width:none] sm:justify-center">
+      <div className="-mx-5 mb-2 flex justify-start gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:justify-center">
         <button className={chip(stone === 'all')} onClick={() => setStone('all')}>{pick('全部颜色', 'ALL')}</button>
         {STONES.map((s) => (
           <button key={s.id} className={`${chip(stone === s.id)} flex items-center gap-2`} onClick={() => setStone(s.id)}>
-            <span className="h-2.5 w-2.5 rounded-full ring-1 ring-ink/15" style={{ background: s.color }} />
+            <Gem stone={s.id} className="h-4 w-4" />
             {s.name[lang].toUpperCase()}
           </button>
         ))}
       </div>
-      <div className="-mx-5 mb-10 flex justify-start gap-1 overflow-x-auto px-5 [scrollbar-width:none] sm:justify-center">
+      <div className="-mx-5 mb-10 flex justify-start gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:justify-center">
         <button className={chip(kind === 'all')} onClick={() => setKind('all')}>{pick('全部品类', 'ALL TYPES')}</button>
         {KINDS.map((k) => (
           <button key={k.id} className={chip(kind === k.id)} onClick={() => setKind(k.id)}>{k.name[lang].toUpperCase()}</button>
@@ -63,7 +64,7 @@ export default function Collection({ stone, setStone }: { stone: Stone | 'all'; 
               )}
             </div>
             <p className="mt-3 flex items-center gap-2 text-[10px] tracking-[0.25em] text-ink/50">
-              <span className="h-2 w-2 rounded-full ring-1 ring-ink/15" style={{ background: stoneOf(j.stone).color }} />
+              <Gem stone={j.stone} className="h-3.5 w-3.5" />
               {stoneOf(j.stone).name[lang].toUpperCase()}
             </p>
             <h3 className="mt-1.5 font-display text-lg leading-snug text-ink">{lang === 'zh' ? j.cn : j.en}</h3>
@@ -90,7 +91,7 @@ export default function Collection({ stone, setStone }: { stone: Stone | 'all'; 
               </div>
               <div className="p-6 sm:p-8">
                 <p className="flex items-center gap-2 text-[10px] tracking-[0.3em] text-ink/50">
-                  <span className="h-2 w-2 rounded-full" style={{ background: stoneOf(open.stone).color }} />
+                  <Gem stone={open.stone} className="h-4 w-4" />
                   {stoneOf(open.stone).name[lang].toUpperCase()} · {stoneOf(open.stone).mood[lang]}
                 </p>
                 <DialogTitle className="mt-3 font-display text-2xl font-normal leading-snug text-ink">{lang === 'zh' ? open.cn : open.en}</DialogTitle>
