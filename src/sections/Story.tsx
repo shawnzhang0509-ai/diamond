@@ -1,61 +1,41 @@
-import { Rule } from '@/components/Emblem';
-import { useLang, usePick } from '@/i18n';
+import { PHOTOS } from '@/data/site';
 
 const POINTS = [
   {
-    en: 'LAB-GROWN',
-    title: { zh: '和天然的一样', en: 'Real, not imitation' },
-    desc: {
-      zh: '培育红宝、蓝宝、祖母绿和钻石，成分和晶体结构跟矿里挖出来的相同，不是玻璃、锆石这类仿品。',
-      en: 'Our rubies, sapphires, emeralds and diamonds share the chemistry and crystal structure of mined stones — not glass or cubic zirconia.',
-    },
+    title: 'Real, not imitation',
+    desc: 'Our rubies, sapphires, emeralds and diamonds have the same chemistry and crystal structure as mined stones. No glass, no cubic zirconia.',
   },
   {
-    en: 'MODERN CRAFT',
-    title: { zh: '现代的工艺', en: 'Modern craftsmanship' },
-    desc: {
-      zh: 'S925 银、18K 金、PT950 铂金三种材质，围镶、四爪、六爪，每一颗都手工镶嵌。',
-      en: 'Set by hand in sterling silver, 18K gold or platinum — halos, four-prong and six-prong settings.',
-    },
+    title: 'Set by hand',
+    desc: 'Sterling silver, 18K gold or platinum, in halo, four-prong and six-prong settings.',
   },
   {
-    en: 'WITHIN REACH',
-    title: { zh: '触手可及', en: 'Beauty within reach' },
-    desc: {
-      zh: '同样的预算，能戴上更大的克拉、更浓的颜色，日常也舍得戴。',
-      en: 'The same budget buys bigger stones and richer colour — jewellery you will actually wear every day.',
-    },
+    title: 'More colour for your money',
+    desc: 'The same budget buys a bigger stone and a richer colour, so you can wear it every day.',
   },
   {
-    en: 'KINDER',
-    title: { zh: '更友善的选择', en: 'A kinder choice' },
-    desc: {
-      zh: '实验室里长出来，不开矿、不涉冲突，对地球更温柔。',
-      en: 'Grown, not mined — no conflict, a lighter footprint on the planet.',
-    },
+    title: 'Grown, not mined',
+    desc: 'No mining and no conflict stones. A lighter footprint on the planet.',
   },
 ];
 
-/** 关于培育：藏蓝底，key visual 里「Beauty that belongs in your everyday」那一格。 */
+/** 关于培育：深色底，左图右文。 */
 export default function Story() {
-  const { lang } = useLang();
-  const pick = usePick();
   return (
-    <section id="story" className="scroll-mt-16 bg-navy py-20 text-cream">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
-        <img src="/media/brand/flatlay.jpg" alt={pick('红宝、蓝宝与珍珠首饰', 'Ruby, sapphire and pearl jewellery')} loading="lazy" className="w-full object-cover" />
+    <section id="story" className="scroll-mt-28 bg-navy text-cream">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-2 lg:gap-20">
+        <img src={PHOTOS.story} alt="Sapphire halo ring in its box" loading="lazy" className="aspect-[4/5] w-full object-cover" />
         <div>
-          <p className="text-[11px] tracking-[0.45em] text-cream/60">OUR STORY</p>
-          <h2 className="mt-3 font-display text-3xl italic leading-snug sm:text-4xl">
-            {pick('属于你每一天的美', 'Beauty that belongs in your everyday')}
+          <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-cream/55">Our story</p>
+          <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">
+            Fine jewellery, <em>without the mine.</em>
           </h2>
-          <Rule className="mt-5" />
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            {POINTS.map((p) => (
-              <div key={p.en}>
-                <p className="text-[10px] tracking-[0.35em] text-gold">{p.en}</p>
-                <h3 className="mt-2 font-display text-xl">{p.title[lang]}</h3>
-                <p className="mt-2 text-[13px] leading-6 text-cream/65">{p.desc[lang]}</p>
+          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {POINTS.map((p, i) => (
+              <div key={p.title} className="border-t border-cream/15 pt-5">
+                <p className="text-[12px] text-cream/45">0{i + 1}</p>
+                <h3 className="mt-1 font-display text-2xl">{p.title}</h3>
+                <p className="mt-2 text-[14px] leading-6 text-cream/70">{p.desc}</p>
               </div>
             ))}
           </div>
