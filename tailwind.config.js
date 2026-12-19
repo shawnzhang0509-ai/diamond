@@ -5,12 +5,12 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', '"Noto Serif SC"', 'Georgia', 'serif'],
-        sans: ['Jost', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['Jost', 'system-ui', 'sans-serif'],
       },
       colors: {
         // TULAE key visual (2026-12-18): cream, ruby, sapphire, emerald, gold
-        cream: '#F4EFE7',
+        cream: '#F8F4EF',
         sand: '#E9E0D3',
         ink: '#2B2421',
         ruby: '#6B1424',

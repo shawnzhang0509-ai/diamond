@@ -1,72 +1,85 @@
 import { useState } from 'react';
-import Emblem from '@/components/Emblem';
 import Navbar from '@/sections/Navbar';
 import Hero from '@/sections/Hero';
 import Colours from '@/sections/Colours';
 import Collection from '@/sections/Collection';
 import Story from '@/sections/Story';
 import Contact from '@/sections/Contact';
-import { BRAND } from '@/data/site';
-import type { Stone } from '@/data/jewel';
-import { LangProvider, usePick } from '@/i18n';
+import { BRAND, CONTACT } from '@/data/site';
+import { KINDS, type Kind, type Stone } from '@/data/jewel';
 
-/** key visual 左下角那三个圆形图标。 */
-function Pillars() {
-  const pick = usePick();
-  const items: [React.ReactNode, string][] = [
-    [<path key="l" d="M12 20c-4-3-6-7-6-11 3 0 6 1 6 4 0-3 3-4 6-4 0 4-2 8-6 11zM12 13v7" />, pick('培育宝石', 'LAB-GROWN GEMSTONES')],
-    [<path key="d" d="M6 9l3-4h6l3 4-6 10zM6 9h12M10 5l-1 4 3 10 3-10-1-4" />, pick('现代工艺', 'MODERN CRAFTSMANSHIP')],
-    [<path key="h" d="M12 19s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 1.7C19 14.6 12 19 12 19z" />, pick('触手可及的美', 'BEAUTY WITHIN REACH')],
+/** 首屏下面一行四个承诺，照 Astrid & Miyu 那种细条。 */
+function Promises() {
+  const items: [React.ReactNode, string, string][] = [
+    [<path key="a" d="M12 3l3 4-3 14-3-14zM6 7h12M9 7l3-4 3 4" />, 'Real gemstones', 'Grown in a lab, not mined'],
+    [<path key="b" d="M5 12a7 7 0 1 0 14 0 7 7 0 0 0-14 0zM12 8v4l3 2" />, 'Set by hand', 'Silver, 18K gold or platinum'],
+    [<path key="c" d="M3 7h12v10H3zM15 10l6-3v10l-6-3" />, 'See it first', 'A live video of any piece'],
+    [<path key="d" d="M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9.5 9 8 4h8l-1.5 5" />, 'Your ring size', 'Every ring made to fit'],
   ];
   return (
-    <div className="mx-auto flex max-w-3xl justify-around px-5 py-10">
-      {items.map(([icon, label]) => (
-        <div key={label} className="flex w-28 flex-col items-center text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-ink/40">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" className="h-7 w-7 text-ink/80">{icon}</svg>
-          </span>
-          <p className="mt-3 text-[10px] leading-4 tracking-[0.25em] text-ink/60">{label}</p>
-        </div>
-      ))}
+    <div className="border-y border-ink/10 bg-white/50">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-5 py-7 lg:grid-cols-4">
+        {items.map(([icon, title, sub]) => (
+          <div key={title} className="flex items-center gap-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" className="h-7 w-7 shrink-0 text-ink/70">{icon}</svg>
+            <div>
+              <p className="text-[13px] font-medium text-ink">{title}</p>
+              <p className="text-[12px] text-ink/55">{sub}</p>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
-function Footer() {
-  const pick = usePick();
+function Footer({ onKind }: { onKind: (k: Kind) => void }) {
   return (
-    <footer className="bg-ruby py-14 text-center text-cream">
-      <Emblem className="mx-auto h-10 w-10 text-gold" />
-      <p className="mt-4 font-display text-3xl tracking-[0.45em]">{BRAND.name}</p>
-      <p className="mt-2 text-[11px] tracking-[0.4em] text-cream/70">{BRAND.slogan}</p>
-      <p className="mt-6 font-display text-lg italic text-cream/80">{pick(BRAND.tagline.zh, BRAND.tagline.en)}</p>
-      <p className="mt-8 text-[11px] text-cream/40">
-        © {new Date().getFullYear()} {BRAND.name}. {pick('版权所有', 'All rights reserved.')}
+    <footer className="bg-ink text-cream">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="font-display text-3xl tracking-[0.25em]">{BRAND.name}</p>
+          <p className="mt-3 max-w-xs text-sm leading-6 text-cream/60">{BRAND.tagline}</p>
+        </div>
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-cream/50">Shop</p>
+          <ul className="mt-4 space-y-2 text-sm text-cream/80">
+            {KINDS.map((k) => (
+              <li key={k.id}>
+                <a href="#collection" onClick={() => onKind(k.id)} className="hover:text-white">{k.name.en}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-cream/50">Contact</p>
+          <ul className="mt-4 space-y-2 text-sm text-cream/80">
+            <li>{CONTACT.email}</li>
+            <li>WhatsApp {CONTACT.whatsapp}</li>
+            <li>Instagram {CONTACT.instagram}</li>
+          </ul>
+        </div>
+      </div>
+      <p className="border-t border-cream/10 py-6 text-center text-[12px] text-cream/40">
+        © {new Date().getFullYear()} {BRAND.name}
       </p>
     </footer>
   );
 }
 
-function Page() {
+export default function Home() {
   const [stone, setStone] = useState<Stone | 'all'>('all');
+  const [kind, setKind] = useState<Kind | 'all'>('all');
   return (
     <div className="min-h-screen overflow-x-clip bg-cream text-ink antialiased">
-      <Navbar />
+      <Navbar onKind={setKind} />
       <Hero />
-      <Pillars />
+      <Promises />
       <Colours stone={stone} onPick={setStone} />
-      <Collection stone={stone} setStone={setStone} />
+      <Collection stone={stone} setStone={setStone} kind={kind} setKind={setKind} />
       <Story />
       <Contact />
-      <Footer />
+      <Footer onKind={setKind} />
     </div>
-  );
-}
-
-export default function Home() {
-  return (
-    <LangProvider>
-      <Page />
-    </LangProvider>
   );
 }
