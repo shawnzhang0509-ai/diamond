@@ -1,73 +1,34 @@
-# React + TypeScript + Vite
+# TULAE
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Lab-grown gemstones and diamonds. React + TypeScript + Vite + Tailwind, on Vercel (`main` = live).
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+npm install
+npm run dev      # http://localhost:5173
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 改内容（只改这几个文件）
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| 想改什么 | 文件 |
+|---|---|
+| WhatsApp、邮箱、Instagram（留空 = 不显示） | `src/data/site.ts` |
+| 货币 | `src/data/site.ts` 的 `CURRENCY` |
+| 商品：名字、材料、克重、一句推荐语 | `src/data/pieces.ts` |
+| 价格：在 `options` 里加 `price: 480` | `src/data/pieces.ts` |
+| 售罄：在 `options` 里加 `stock: 0` | `src/data/pieces.ts` |
+| 上架 / 先不显示：`status: 'launch'` / `'later'` | `src/data/pieces.ts` |
+| 专题（Collections） | `src/data/edits.ts` |
+| 保养说明 | `src/data/care.ts` |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- 没填价格的款显示 “Price on request”，购物袋当询价单用；填了价格，按钮、筛选、排序自动出现。
+- 商品图：`public/media/pieces/<编号>-1.webp`（1000×1250）和 `<编号>-1-s.webp`（500×625），第 1 张是列表图。
+- 这个仓库是公开的：不要放进货价、供应商资料、客户资料或密钥。
+
+## 写文案时不说
+
+handmade by us、our original designs、certified、ethical、sustainable、investment grade；没确认的材料写 “confirmed before you order”。
+
+## 推广链接
+
+`?r=码` 记 30 天，点开时告诉 brain 一次：`src/lib/promo.ts`。

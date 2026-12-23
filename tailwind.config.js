@@ -5,18 +5,19 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['Jost', 'system-ui', 'sans-serif'],
+        display: ['Jost', 'Manrope', 'Arial', 'sans-serif'],
+        sans: ['Manrope', 'Arial', 'sans-serif'],
       },
       colors: {
-        // TULAE key visual (2026-12-18): cream, ruby, sapphire, emerald, gold
-        cream: '#F8F4EF',
-        sand: '#E9E0D3',
-        ink: '#2B2421',
-        ruby: '#6B1424',
-        navy: '#17244A',
-        emerald: '#1E5A3F',
-        gold: '#B08D57',
+        // TULAE key visual, Paper & Form (brief V2.0, 2026-12-23). White carries the page; the stones bring the colour.
+        canvas: '#F9F8F4',
+        paper: '#FFFFFF',
+        ink: '#332E39',
+        iris: '#D5D9EB',
+        celadon: '#D0DECE',
+        berry: '#AC4169',
+        line: '#E3E0DD',
+        quiet: '#625E66',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -61,7 +62,11 @@ module.exports = {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      maxWidth: { page: '1440px' },
+      padding: { page: 'clamp(20px, 4.5vw, 72px)' },
+      spacing: { section: 'clamp(48px, 7vw, 104px)' },
       borderRadius: {
+        DEFAULT: '2px',
         xl: "calc(var(--radius) + 4px)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
