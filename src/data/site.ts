@@ -1,30 +1,26 @@
 // ============================================================
-// 站点内容配置 —— 改联系方式、文案只需要动这一个文件
-// 网站只用英文（合伙人 12-19：「中文真的好丑」）。商品在 jewelry.ts。
+// 站点配置：联系方式、币种都在这里改。商品在 pieces.ts。网站只用英文。
 // ============================================================
 
-export const BRAND = {
-  name: 'TULAE',
-  tagline: 'Lab-grown coloured gemstones, set by hand.',
-};
-
-// ↓↓↓ 联系方式：上线前把占位内容替换成真实信息 ↓↓↓
+/** 留空 = 网站上不显示这一项。上线前至少填一个，不然客人没法发询价。 */
 export const CONTACT = {
-  whatsapp: '+86 138-0000-0000', // WhatsApp / 电话
-  email: 'hello@example.com',    // 邮箱
-  instagram: '@tulae',           // Instagram
+  whatsapp: '',  // 例如 '+64 21 000 0000'
+  email: '',     // 例如 'hello@tulae.com'
+  instagram: '', // 例如 '@tulae'
 };
 
-/** 首屏和各段用的图（都在 public/media/jewelry，挑没有别家品牌 logo 的）。 */
-export const PHOTOS = {
-  hero: '/media/jewelry/c38-1.jpg',
-  heroSmall: '/media/jewelry/c47-1.jpg',
-  story: '/media/jewelry/c45-1.jpg',
-  stones: {
-    ruby: '/media/jewelry/c34-1.jpg',
-    sapphire: '/media/jewelry/c42-1.jpg',
-    emerald: '/media/jewelry/c38-2.jpg',
-    paraiba: '/media/jewelry/c46-1.jpg',
-    diamond: '/media/jewelry/w04-1.jpg',
-  },
-};
+/** pieces.ts 里 price 只写数字，页面会加上这个。 */
+export const CURRENCY = 'NZ$';
+
+export const whatsappUrl = (text: string) => `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+export const emailUrl = (text: string) => `mailto:${CONTACT.email}?subject=${encodeURIComponent('TULAE enquiry')}&body=${encodeURIComponent(text)}`;
+export const instagramUrl = () => `https://www.instagram.com/${CONTACT.instagram.replace(/^@/, '')}`;
+export const canContact = () => Boolean(CONTACT.whatsapp || CONTACT.email);
+
+export const NAV = [
+  { to: '/new-in', label: 'New In' },
+  { to: '/coloured-gemstones', label: 'Coloured Gemstones' },
+  { to: '/lab-grown-diamonds', label: 'Lab-Grown Diamonds' },
+  { to: '/collections', label: 'Collections' },
+  { to: '/our-approach', label: 'Our Approach' },
+];

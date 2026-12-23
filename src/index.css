@@ -2,74 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Jost and Manrope, SIL Open Font License, served from our own site */
+@font-face { font-family: Jost; font-style: normal; font-weight: 300 500; font-display: swap; src: url(/fonts/jost.woff2) format('woff2'); }
+@font-face { font-family: Jost; font-style: italic; font-weight: 300 500; font-display: swap; src: url(/fonts/jost-italic.woff2) format('woff2'); }
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/manrope.woff2) format('woff2'); }
+
 @layer base {
+  /* the shadcn/ui parts read these; same palette as tailwind.config.js */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 48 29% 97%;
+    --foreground: 267 11% 20%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 267 11% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.625rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --popover-foreground: 267 11% 20%;
+    --primary: 267 11% 20%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 229 35% 88%;
+    --secondary-foreground: 267 11% 20%;
+    --muted: 48 29% 97%;
+    --muted-foreground: 270 4% 38%;
+    --accent: 229 35% 88%;
+    --accent-foreground: 267 11% 20%;
+    --destructive: 338 45% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 10% 88%;
+    --input: 30 10% 88%;
+    --ring: 267 11% 20%;
+    --radius: 2px;
   }
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+  * { @apply border-line; }
+  [type='search']::-webkit-search-cancel-button { filter: grayscale(1) brightness(.5); }
+  html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas font-sans text-base leading-[1.55] text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  a, button, summary, input, select, [tabindex] { @apply outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink; }
+  summary::-webkit-details-marker { display: none; }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+@layer components {
+  .shell { @apply mx-auto w-full max-w-page px-page; }
+  .h1 { @apply font-display font-light; font-size: clamp(37px, 4.6vw, 68px); line-height: 1.11; }
+  .h2 { @apply font-display font-light tracking-[.03em]; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; }
+  .h3 { @apply font-display text-xl font-normal leading-snug tracking-[.01em]; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded bg-ink px-7 text-[15px] font-medium tracking-[.02em] text-white transition-colors duration-200 hover:bg-[#49424F] disabled:cursor-not-allowed disabled:bg-line disabled:text-quiet; }
+  .btn-line { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded border border-ink/40 px-7 text-[15px] font-medium tracking-[.02em] transition-colors duration-200 hover:border-ink; }
+  .link { @apply inline-flex min-h-11 items-center gap-2.5 text-[15px] font-medium tracking-[.02em]; }
+  .link > span { @apply border-b border-ink/60 pb-1 transition-colors duration-200; }
+  .link:hover > span { @apply border-ink; }
+  .prose-page { @apply max-w-[62ch] space-y-5; }
+  .prose-page h2 { @apply pt-6 font-display text-2xl font-normal tracking-[.01em]; }
+  .prose-page a { @apply underline decoration-ink/40 underline-offset-4 hover:decoration-ink; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
